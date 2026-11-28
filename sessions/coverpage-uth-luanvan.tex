@@ -1,0 +1,63 @@
+% =====================================================================
+%  BÌA LUẬN VĂN / ĐỀ ÁN TỐT NGHIỆP THẠC SĨ - in ra BÌA CHÍNH và BÌA PHỤ
+%  Thông tin lấy từ thongtin.tex - không cần sửa file này.
+%
+%  Cỡ chữ theo hướng dẫn trình bày:
+%    Tên cơ sở đào tạo 14pt đậm; Họ tên tác giả 16pt đậm;
+%    Tên đề tài 20pt đậm; Loại hình, Ngành, Mã số 16pt;
+%    Người hướng dẫn 14pt (chỉ ở bìa phụ); Địa điểm, năm 13pt.
+% =====================================================================
+
+% Than trang bia. Tham so #1 = 1 neu la BIA PHU (co nguoi huong dan)
+\newcommand{\uthThanBia}[1]{%
+  \uthKhungBia
+  \singlespacing
+  \centering
+  \vspace*{0.6cm}
+
+  {\fontsize{14pt}{17pt}\selectfont\bfseries
+    \parbox{0.72\textwidth}{\centering\MakeUppercase{\uthTruong}}\par}
+
+  \vspace{0.8cm}
+  \includegraphics[height=2.6cm,keepaspectratio]{picture/uth.png}\par
+
+  \vspace{1.4cm}
+  {\fontsize{16pt}{19pt}\selectfont\bfseries \MakeUppercase{\uthTacGia}\par}
+
+  \vspace{1.4cm}
+  {\fontsize{20pt}{26pt}\selectfont\bfseries
+    \parbox{0.92\textwidth}{\centering\MakeUppercase{\uthDeTai}}\par}
+
+  \vfill
+  {\fontsize{16pt}{20pt}\selectfont
+    \MakeUppercase{\uthLoaiHinh}\par
+    \vspace{0.5cm}
+    \begin{tabular}{@{}ll@{}}
+      Ngành & : \uthNganh \\
+      \uthNeuCo{\uthChuyenNganh}{Chuyên ngành & : \uthChuyenNganh \\}
+      Mã số & : \uthMaSo \\
+    \end{tabular}\par}
+
+  \ifnum#1=1
+    \vspace{1.0cm}
+    {\fontsize{14pt}{17pt}\selectfont
+      \textbf{NGƯỜI HƯỚNG DẪN KHOA HỌC:}\par
+      \vspace{0.3cm}
+      \uthNeuCo{\uthHuongDanHai}{1. }\uthHuongDanMot\par
+      \uthNeuCo{\uthHuongDanHai}{2. \uthHuongDanHai\par}}
+  \fi
+
+  \vfill
+  {\fontsize{13pt}{16pt}\selectfont\bfseries\itshape \uthDiaDiem, \uthThangNam\par}
+  \vspace{0.8cm}
+}
+
+% ---------------------------- BIA CHINH ----------------------------
+\begin{titlepage}
+  \uthThanBia{0}
+\end{titlepage}
+
+% ---------------------------- BIA PHU ------------------------------
+\begin{titlepage}
+  \uthThanBia{1}
+\end{titlepage}

@@ -1,0 +1,124 @@
+% =====================================================================
+%  CHƯƠNG HƯỚNG DẪN - chỉ để tham khảo cú pháp.
+%  Bỏ khỏi bài: thêm % trước \input{chapters/huong-dan-latex}
+%  trong sessions/NoiDungChinh.tex
+% =====================================================================
+\chapter{HƯỚNG DẪN SOẠN THẢO BẰNG MẪU NÀY}
+\label{ch:huongdan}
+
+\section{Tiêu đề các cấp}
+Bốn cấp tiêu đề tương ứng với bốn lệnh sau:
+\begin{itemize}
+	\item \verb|\chapter| (chương) và \verb|\section| (cấp hai);
+	\item \verb|\subsection| (cấp ba) và \verb|\subsubsection| (cấp bốn).
+\end{itemize}
+
+\subsection{Tiêu đề cấp ba}
+Cấp ba in nghiêng và là cấp nhỏ nhất xuất hiện trong mục lục.
+
+\subsubsection{Tiêu đề cấp bốn}
+Cấp bốn đánh số theo chữ cái.
+
+\section{Hình ảnh}
+Tiêu đề hình đặt \emph{dưới} hình. Đặt \verb|\label| sau \verb|\caption| rồi tham chiếu bằng \verb|\ref|, ví dụ Hình~\ref{fig:logo}. Ảnh để trong thư mục \texttt{picture/}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{picture/uth.png}
+	\caption{Chèn ảnh từ tệp}
+	\label{fig:logo}
+\end{figure}
+\nguon{Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh}
+
+Hai hình đặt cạnh nhau được minh họa ở Hình~\ref{fig:haihinh}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\begin{tikzpicture}\draw[thick, fill=blue!10] (0,0) circle (1.2cm);\end{tikzpicture}
+		\caption{Hình tròn}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\begin{tikzpicture}\draw[thick, fill=orange!20] (0,0) rectangle (2.4,2.4);\end{tikzpicture}
+		\caption{Hình vuông}
+	\end{subfigure}
+	\caption{Hai hình đặt cạnh nhau}
+	\label{fig:haihinh}
+\end{figure}
+
+\section{Bảng biểu}
+Tiêu đề bảng đặt \emph{trên} bảng, nên viết \verb|\caption| trước \verb|tabular| (Bảng~\ref{tab:vidu}). Ghi nguồn bằng lệnh \verb|\nguon{...}|.
+
+\begin{table}[H]
+	\caption{Ví dụ bảng có đường kẻ}
+	\label{tab:vidu}
+	\centering
+	\begin{tabular}{|c|c|c|c|c|}
+		\hline
+		$x$ & 0 & 1 & 2 & 3 \\ \hline
+		$y = x + 1$ & 1 & 2 & 3 & 4 \\ \hline
+	\end{tabular}
+\end{table}
+\nguon{Tác giả xây dựng (2026)}
+
+\section{Công thức}
+Công thức được đánh số theo chương, ví dụ công thức~\eqref{eq:hoiquy}. Cần giải thích đầy đủ các ký hiệu.
+\begin{equation}
+	Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \varepsilon
+	\label{eq:hoiquy}
+\end{equation}
+Trong đó: $Y$ là biến phụ thuộc; $X_1, X_2$ là các biến độc lập; $\beta_0, \beta_1, \beta_2$ là các hệ số hồi quy; $\varepsilon$ là sai số.
+
+\section{Định nghĩa, định lý, ví dụ}
+Các môi trường có sẵn: \texttt{dinhnghia}, \texttt{dinhly}, \texttt{bode}, \texttt{menhde}, \texttt{corrollary}, \texttt{vidu} và \texttt{proof}.
+
+\begin{dinhly}[Tổng cấp số cộng]
+\label{dl:tong}
+Với mọi số nguyên $n \ge 1$ ta có $\sum_{i=1}^{n} i = \dfrac{n(n+1)}{2}$.
+\end{dinhly}
+
+\begin{proof}
+Viết tổng theo hai chiều rồi cộng từng cặp, ta được $n$ cặp, mỗi cặp bằng $n+1$.
+\end{proof}
+
+\begin{vidu}
+Với $n = 100$, tổng bằng $5050$.
+\end{vidu}
+
+\section{Thuật toán và mã nguồn}
+Thuật toán~\ref{alg:max} dùng gói \texttt{algpseudocode}.
+
+\begin{algorithm}[H]
+\caption{Tìm phần tử lớn nhất}
+\label{alg:max}
+\begin{algorithmic}[1]
+\Require Dãy $a_1, \dots, a_n$ với $n \ge 1$
+\Ensure Giá trị lớn nhất của dãy
+\State $m \gets a_1$
+\For{$i \gets 2$ \textbf{to} $n$}
+  \If{$a_i > m$}
+    \State $m \gets a_i$
+  \EndIf
+\EndFor
+\State \Return $m$
+\end{algorithmic}
+\end{algorithm}
+
+Mã nguồn dùng môi trường \texttt{lstlisting}. Chú thích trong mã nên viết không dấu vì gói \texttt{listings} không xử lý tốt chữ tiếng Việt.
+
+\begin{lstlisting}[language=Python, caption={Tim phan tu lon nhat}]
+def find_max(a):
+    # Return the largest item
+    m = a[0]
+    for x in a[1:]:
+        if x > m:
+            m = x
+    return m
+\end{lstlisting}
+
+\section{Trích dẫn và chú thích}
+Trích dẫn theo chuẩn IEEE bằng \verb|\cite{khóa}|, ví dụ \cite{sach-vidu}. Có thể trích nhiều tài liệu một lần \cite{baibao-vidu,web-vidu}. Chú thích cuối trang dùng \verb|\footnote| và được đánh số liên tục toàn bài.\footnote{Đây là một chú thích cuối trang.}
+
+Tham chiếu đến chương, mục, định nghĩa cũng dùng \verb|\ref|: Chương~\ref{ch:cosolythuyet}, Định lý~\ref{dl:tong}.

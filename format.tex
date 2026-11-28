@@ -1,0 +1,271 @@
+% =================================================================
+% 1. CẤU HÌNH TRANG VĂN BẢN
+% =================================================================
+% Quy dinh: A4, le trai 3cm, le phai 2cm, le tren 2.5cm, le duoi 2.5cm
+\usepackage[a4paper, left=3cm, right=2cm, top=2.5cm, bottom=2.5cm]{geometry}
+% Quy dinh: co chu 13, dan dong 1.5, khong gian doan (Before 0 - After 0)
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{0pt}
+
+% =================================================================
+% 2. TIẾNG VIỆT & FONT (Chuẩn T5 cho Texifier)
+% =================================================================
+% Chọn font theo engine biên dịch:
+%   - lualatex / xelatex (khuyến nghị): dùng Times New Roman của hệ thống.
+%     Máy không có font này (Linux, Overleaf...) sẽ tự chuyển sang
+%     TeX Gyre Termes, font tương đương Times có sẵn trong TeX Live.
+%   - pdflatex: font Type 1. Lưu ý: macOS 26 trở lên không còn hỗ trợ
+%     font Type 1 nên PDF có thể hiện TRANG TRẮNG trong Preview/Quick Look.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{mathptmx} % Font Times tương thích T5
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+       BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]}
+  \IfFontExistsTF{Courier New}
+    {\setmonofont{Courier New}[Scale=0.90]}
+    {\setmonofont{texgyrecursor}[Scale=0.90, Extension=.otf, UprightFont=*-regular,
+       BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]}
+\fi
+\usepackage[vietnamese]{babel}
+
+% =================================================================
+% 3. CÁC GÓI TOÁN HỌC
+% =================================================================
+\usepackage{amsmath, amssymb, mathtools}
+\allowdisplaybreaks
+
+% =================================================================
+% 4. ĐỊNH NGHĨA MÔI TRƯỜNG ĐỊNH LÝ (Sử dụng ntheorem)
+% =================================================================
+\usepackage[amsmath,thmmarks]{ntheorem} 
+\providecommand{\qedhere}{\hfill\ensuremath{\blacksquare}}
+\theorembodyfont{\normalfont}
+\theoremseparator{.}
+
+% 1. Nhóm Định nghĩa (dùng chung 1 counter 'dinhnghia')
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newtheorem{definition}[dinhnghia]{Định nghĩa}
+
+% 2. Nhóm Định lý, Bổ đề, Hệ quả, Mệnh đề (dùng chung counter 'dinhnghia')
+\theorembodyfont{\itshape}
+\newtheorem{dinhly}[dinhnghia]{Định lý}
+\newtheorem{theorem}[dinhnghia]{Định lí}
+\newtheorem{bode}[dinhnghia]{Bổ đề}
+\newtheorem{lemma}[dinhnghia]{Bổ đề}
+\newtheorem{corrollary}[dinhnghia]{Hệ quả}
+\newtheorem{menhde}[dinhnghia]{Mệnh đề}
+\newtheorem{Proposition}[dinhnghia]{Mệnh đề}
+
+% 3. Nhóm Ví dụ (cho example dùng chung counter với vidu)
+\theorembodyfont{\normalfont}
+\newtheorem{vidu}{Ví dụ}[chapter]
+\newtheorem{example}[vidu]{Ví dụ}
+
+% 4. Môi trường Chứng minh (Hủy proof cũ trước khi tạo mới với ntheorem)
+\theoremheaderfont{\itshape}
+\theoremsymbol{\ensuremath{\blacksquare}}
+\let\proof\relax
+\let\endproof\relax
+\newtheorem*{proof}{Chứng minh}
+
+% =================================================================
+% 5. CẤU HÌNH THUẬT TOÁN (Sửa lỗi \EndFor, \State, \Return...)
+% =================================================================
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Môi trường mã nguồn / sơ đồ dạng text (lstlisting)
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  captionpos=b,
+  columns=fullflexible,
+  literate={->}{{->}}2
+}
+\renewcommand{\lstlistingname}{Mã nguồn}
+
+% =================================================================
+% 6. ĐỒ HỌA, BẢNG BIỂU & CÁC BỘ TÙY CHỈNH
+% =================================================================
+\usepackage{dirtree}
+\usepackage{graphicx, float}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc}
+\usepackage{booktabs, tabularx, longtable}
+\usepackage{lipsum}   % văn bản giả cho các chương mẫu, xóa khi đã có nội dung thật
+
+\usepackage{enumitem}
+\newlist{abbrv}{itemize}{1}
+\setlist[abbrv,1]{label=,labelwidth=1in,align=parleft,itemsep=0.1\baselineskip,leftmargin=!}
+
+% Quy dinh caption:
+%  - Bang: tieu de TREN bang, can trai, font 13 dam, cach bang 6pt (After 6)
+%  - Hinh: tieu de DUOI hinh, can giua, font 13 dam, cach hinh 6pt (Before 6)
+%  - Nhan dang "Bang 2.1." / "Hinh 3.2." (dau cham sau so)
+\usepackage[font=bf, labelsep=period]{caption}
+\captionsetup[table]{position=top, justification=raggedright, singlelinecheck=false,
+                     skip=6pt}
+\captionsetup[figure]{justification=centering, aboveskip=6pt, belowskip=0pt}
+\usepackage{subcaption}
+% Dong ghi nguon dat ngay duoi bang/hinh: can phai, font 12, in nghieng, After 6pt
+% Cach dung:  \nguon{Tổng cục Thống kê (2021)}  hoac  \nguon{Tác giả xây dựng (2026)}
+\newcommand{\nguon}[1]{%
+  \par\nobreak
+  {\raggedleft\fontsize{12pt}{14.4pt}\selectfont\itshape Nguồn: #1\par}%
+  \vspace{6pt}}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\numberwithin{equation}{chapter}   % cong thuc danh so theo chuong: (2.1)
+\numberwithin{algorithm}{chapter}
+\floatname{algorithm}{Thuật toán}
+\renewcommand{\listalgorithmname}{DANH MỤC THUẬT TOÁN}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+
+% Chu thich (footnote) danh so lien tuc toan bo tieu luan
+\usepackage{chngcntr}
+\counterwithout{footnote}{chapter}
+
+% Quy dinh: so trang canh giua, o LE TREN cua trang
+\usepackage{fancyhdr}
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}\fancyhead[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% =================================================================
+% 7. ĐỊNH DẠNG TIÊU ĐỀ & MỤC LỤC
+% =================================================================
+\usepackage{titlesec, titletoc}
+
+\setcounter{secnumdepth}{3}  % danh so toi cap 4 (a.)
+\setcounter{tocdepth}{2}     % muc luc chi toi 3 con so (1.1.1)
+
+% --- Cap 1: "CHUONG 1. TEN CHUONG" - font 14, in hoa, dam, can giua
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{14pt}{17pt}\selectfont}
+  {CHƯƠNG \thechapter.}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+% Chuong khong danh so (MO DAU, KET LUAN, TAI LIEU THAM KHAO, cac danh muc)
+\titleformat{name=\chapter,numberless}[block]
+  {\centering\bfseries\fontsize{14pt}{17pt}\selectfont}
+  {}{0pt}{\MakeUppercase}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{18pt}
+
+% --- Cap 2: "1.1. Ten tieu de" - font 13, in thuong, dam, can trai
+\titleformat{\section}[hang]
+  {\bfseries\normalsize}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+
+% --- Cap 3: "1.1.1. Ten tieu de" - font 13, in thuong, NGHIENG (khong dam)
+\titleformat{\subsection}[hang]
+  {\normalfont\itshape\normalsize}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- Cap 4: "a. Ten tieu de" - font 13, in thuong, can trai
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+\titleformat{\subsubsection}[hang]
+  {\normalfont\normalsize}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+
+% Định dạng Mục lục (TOC)
+\newcommand{\uthTocNhan}{CHƯƠNG}
+\titlecontents{chapter}[0pt]
+  {\bfseries\vspace{6pt}}
+  {\uthTocNhan\ \thecontentslabel.\quad}
+  {}
+  {\normalfont\dotfill\bfseries\contentspage}
+
+\titlecontents{section}[1.5em]{}{\thecontentslabel.\quad}{}{\dotfill\contentspage}
+\titlecontents{subsection}[3.5em]{}{\thecontentslabel.\quad}{}{\dotfill\contentspage}
+\titlecontents{figure}[0pt]{}{\figurename\ \thecontentslabel.\quad}{}{\dotfill\contentspage}
+\titlecontents{table}[0pt]{}{\tablename\ \thecontentslabel.\quad}{}{\dotfill\contentspage}
+
+% =================================================================
+% 8. HYPERREF (Khai báo cuối cùng để tránh xung đột)
+% =================================================================
+\usepackage[unicode=true, pdfencoding=auto]{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=red,
+	urlcolor=black
+}
+
+% pdftitle / pdfauthor lấy từ thongtin.tex
+\AtBeginDocument{\hypersetup{pdftitle={\uthDeTai}, pdfauthor={\uthTacGia}}}
+
+% =================================================================
+% 9. LỆNH VÀ MÔI TRƯỜNG RIÊNG CỦA MẪU
+% =================================================================
+% --- Chương không đánh số (Mở đầu, Kết luận) ---
+% Mục con đánh số 1., 2., 3.; ra khỏi môi trường tự trở về dạng 1.1.
+% Cách dùng:  \begin{chuongkhongso}{MỞ ĐẦU} ... \end{chuongkhongso}
+\newcounter{uthkhongso}
+\newenvironment{chuongkhongso}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \stepcounter{uthkhongso}%
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{khongso.\arabic{uthkhongso}.\arabic{section}}%
+}{\par}
+
+% --- Bắt đầu phần phụ lục: "PHỤ LỤC A. TÊN PHỤ LỤC" ---
+\newcommand{\uthBatDauPhuLuc}{%
+  \clearpage
+  \appendix
+  \titleformat{\chapter}[block]
+    {\centering\bfseries\fontsize{14pt}{17pt}\selectfont}
+    {PHỤ LỤC \thechapter.}{0.5em}{\MakeUppercase}%
+  \addtocontents{toc}{\protect\renewcommand{\protect\uthTocNhan}{PHỤ LỤC}}%
+}
+
+% --- Trang bìa: tiện ích dùng chung ---
+% \uthNeuCo{<macro>}{<nội dung in ra khi macro không rỗng>}
+\newcommand{\uthRong}{}
+\makeatletter
+\newcommand{\uthNeuCo}[1]{%
+  \ifx#1\uthRong\expandafter\@gobble\else\expandafter\@firstofone\fi}
+\makeatother
+
+% Khung viền trang bìa
+\newcommand{\uthKhungBia}{%
+\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+  \draw[blue!70!black,line width=4pt]
+    ([xshift=-1.5cm,yshift=-2cm]current page.north east) coordinate (A)--
+    ([xshift=1.5cm,yshift=-2cm]current page.north west) coordinate (B)--
+    ([xshift=1.5cm,yshift=2cm]current page.south west) coordinate (C)--
+    ([xshift=-1.5cm,yshift=2cm]current page.south east) coordinate (D)--cycle;
+  \draw ([yshift=0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=0.5cm]B)--
+    ([yshift=-0.5cm,xshift=0.5cm]B)--([yshift=-0.5cm,xshift=-0.5cm]B)--
+    ([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)--
+    ([yshift=-0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=-0.5cm]D)--
+    ([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)--
+    ([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--
+    ([yshift=0.5cm,xshift=-0.5cm]A);
+  \draw ([yshift=-0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=-0.3cm]B)--
+    ([yshift=0.3cm,xshift=-0.3cm]B)--([yshift=0.3cm,xshift=0.3cm]B)--
+    ([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)--
+    ([yshift=0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=0.3cm]D)--
+    ([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)--
+    ([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--
+    ([yshift=-0.3cm,xshift=0.3cm]A);
+\end{tikzpicture}}

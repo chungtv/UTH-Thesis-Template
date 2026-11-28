@@ -1,0 +1,47 @@
+% !TeX program = lualatex
+% =====================================================================
+%  MẪU TIỂU LUẬN / LUẬN VĂN THẠC SĨ - UTH
+%  Biên dịch:  latexmk main.tex      (cấu hình sẵn trong .latexmkrc)
+%
+%  1. Điền thông tin và chọn loại tài liệu trong  thongtin.tex
+%  2. Viết nội dung trong thư mục  chapters/
+%  3. Bật/tắt các phần phụ bằng cách thêm hoặc bỏ dấu % ở file này
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+\input{thongtin}
+\input{format}
+
+\begin{document}
+
+% ============ PHẦN ĐẦU: KHÔNG ĐÁNH SỐ TRANG ============
+\pagenumbering{gobble}
+\hypersetup{pageanchor=false}
+
+\ifluanvan
+	\input{sessions/coverpage-uth-luanvan}    % bìa chính + bìa phụ
+	\input{sessions/CamKet}                   % lời cam đoan
+	\input{sessions/LoiCamOn}                 % lời cảm ơn
+	% \input{sessions/ThongTinHoiDong}        % (tùy chọn)
+	% \input{sessions/TomTat}                 % (tùy chọn)
+\else
+	\input{sessions/coverpage-uth-tieuluan}
+	% \input{sessions/LoiCamOn}               % (tùy chọn)
+\fi
+
+\input{sessions/MucLuc}
+\input{sessions/DanhMucTuVietTat}
+\input{sessions/DanhMucBangHinh}
+
+% ============ PHẦN CHÍNH: ĐÁNH SỐ TRANG TỪ MỞ ĐẦU ============
+\clearpage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\input{sessions/NoiDungChinh}
+% \input{sessions/CongBo}                     % (tùy chọn) công trình đã công bố
+\input{sessions/TaiLieuThamKhao}
+
+% ============ PHỤ LỤC (tùy chọn) ============
+\input{sessions/PhuLuc}
+
+\end{document}
